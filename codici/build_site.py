@@ -26,6 +26,7 @@ SOCIAL = [
     ("TikTok", "https://www.tiktok.com/@collegiumcaronensis", "M16.6 2h-3.2v13.3a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9.2a6.2 6.2 0 106.3 6.2V8.7a7.6 7.6 0 004.4 1.4V6.9a4.5 4.5 0 01-4.4-4.9z"),
     ("LinkedIn", "https://www.linkedin.com/company/collegium-caronensis/", "M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.8h4V21H3zM9.5 9.8h3.8v1.6c.6-1 1.9-1.9 3.9-1.9 4 0 4.8 2.6 4.8 6V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"),
 ]
+MAILTO_ALL = "mailto:" + ",".join(EMAILS)
 LINKTREE = "https://linktr.ee/collegiumcaronensis"
 PAYPAL = "https://www.paypal.com/qrcodes/managed/f8662b40-afc5-4894-bc83-cdfc5653720a?utm_source=old_merchant_lp"
 MAP_EMBED = "https://www.openstreetmap.org/export/embed.html?bbox=8.9255%2C45.9535%2C8.9405%2C45.9585&layer=mapnik&marker=45.956124%2C8.932965"
@@ -96,8 +97,8 @@ def social_links():
 def footer():
     return (
         '<footer><div class="wrap">'
-        f'<div><div class="brandline">{SITE}®</div><p>Via Santa Marta a Carona, 6914 Lugano</p><p>Canton Ticino – Svizzera</p>'
-        f'<p>{" · ".join(f"<a href=\'mailto:{m}\'>{m}</a>" for m in EMAILS)}</p></div>'
+        f'<div><div class="brandline">{SITE}®</div><p>Via Santa Marta 6914 Carona</p><p>Lugano, Canton Ticino - Svizzera</p>'
+        f'<p style="margin-top:10px"><a class="social" href="{MAILTO_ALL}">✉ Scrivici</a></p></div>'
         f'<div class="socials">{social_links()}</div>'
         f'<div class="footer-bottom">© <span data-year>2026</span> {SITE}. Associazione pubblica di fedeli «Santa Messa Cattolica in Rito Antico San Salvatore».</div>'
         '</div></footer>'
@@ -109,7 +110,7 @@ def page(fname, title, body, active=None, hero=None, desc=""):
     h = hero or {}
     if h.get("home"):
         hero_html = (
-            f'<div class="hero" style="background-image:url(\'{u(h["img"])}\')"><div class="wrap">'
+            f'<div class="hero" style="background-image:url(\'{u(h["img"])}\');background-position:center 82%"><div class="wrap">'
             '<div class="seal"><img src="immagini/stemma.png" alt="Stemma di Collegium Caronensis"></div>'
             f'<div><h1>{e(h["title"])}</h1><p>{e(h["sub"])}</p></div></div></div>'
         )
@@ -186,6 +187,7 @@ DOCS = {
         ("Corpus Domini", D + "sussidi/corpus-domini.pdf"),
     ],
     "romano": [
+        ("Ordo 2027 – Rito Romano", D + "sussidi/rito-romano/ordo-2027.pdf"),
         ("Ordo 2026 – Rito Romano", D + "sussidi/rito-romano/ordo-2026.pdf"),
         ("Ordinario – Rito Romano", D + "sussidi/rito-romano/ordinario-rito-romano.pdf"),
         ("Missale Romanum", D + "sussidi/rito-romano/missale-romanum.pdf"),
@@ -203,6 +205,7 @@ DOCS = {
         ("Sabato Santo", D + "sussidi/settimana-santa/sabato-santo.pdf"),
     ],
     "domenicano": [
+        ("Ordo 2027 – Rito Domenicano", D + "sussidi/rito-domenicano/ordo-2027.pdf"),
         ("Ordo 2026 – Rito Domenicano", D + "sussidi/rito-domenicano/ordo-2026.pdf"),
         ("Ordinario – Rito Domenicano", D + "sussidi/rito-domenicano/ordinario-rito-domenicano.pdf"),
         ("Missale Ordinis Praedicatorum (1939)", "https://github.com/CollegiumCaronensis/site/releases/download/documenti-grandi/messale-domenicano-1939.pdf", "File molto grande: il download può richiedere tempo"),
@@ -331,6 +334,7 @@ def build_strumenti():
   <a class="tile" href="sussidi-liturgici.html"><img src="foto/celebrazione-o-p-3.jpg" alt="" loading="lazy"><div class="body"><b>Sussidi liturgici</b><span>Ordinari, messali, rituali e calendari</span></div></a>
   <a class="tile" href="letture-consigliate.html"><img src="foto/letture.jpg" alt="" loading="lazy"><div class="body"><b>Letture consigliate</b><span>Bibbia, catechismi, Summa, diritto canonico</span></div></a>
   <a class="tile" href="https://www.latinmassdir.org/" target="_blank" rel="noopener"><img src="foto/cattedrale.jpg" alt="" loading="lazy"><div class="body"><b>Messa in latino nel mondo</b><span>Elenco internazionale delle Messe in rito antico</span></div></a>
+  <a class="tile" href="https://dominicanrite.com/" target="_blank" rel="noopener"><img src="foto/celebrazione-o-p-1.jpg" alt="" loading="lazy"><div class="body"><b>Dominican Rite</b><span>Risorse sul rito domenicano</span></div></a>
   <a class="tile" href="https://www.divinumofficium.com/" target="_blank" rel="noopener"><img src="foto/preghiera.jpg" alt="" loading="lazy"><div class="body"><b>Divinum Officium</b><span>La Liturgia delle Ore secondo i libri tradizionali</span></div></a>
 </section>
 <section class="split">
@@ -349,8 +353,6 @@ def build_strumenti():
   <div class="socials">
     <a class="social" href="https://www.vatican.va/content/vatican/it.html" target="_blank" rel="noopener">Santa Sede</a>
     <a class="social" href="https://www.diocesilugano.ch/" target="_blank" rel="noopener">Diocesi di Lugano</a>
-    <a class="social" href="https://www.latinmassdir.org/" target="_blank" rel="noopener">Messa in latino nel mondo</a>
-    <a class="social" href="https://www.divinumofficium.com/" target="_blank" rel="noopener">Divinum Officium</a>
   </div>
 </section>
 """
@@ -402,7 +404,10 @@ def build_calendario():
   </div>
 </section>
 """
-    lst = doc_list([("Calendario delle celebrazioni 2026", cal, "Messe in rito antico nella Svizzera Italiana"),
+    lst = doc_list([("Calendario delle celebrazioni 2027", D + "calendari/calendario-2027.pdf", "Messe in rito antico nella Svizzera Italiana"),
+                    ("Calendario delle celebrazioni 2026", cal, "Messe in rito antico nella Svizzera Italiana"),
+                    ("Ordo 2027 – Rito Romano", D + "sussidi/rito-romano/ordo-2027.pdf"),
+                    ("Ordo 2027 – Rito Domenicano", D + "sussidi/rito-domenicano/ordo-2027.pdf"),
                     ("Ordo 2026 – Rito Romano", ordo_r), ("Ordo 2026 – Rito Domenicano", ordo_o)])
     arch = doc_list([("Calendario celebrazioni 2024", old),
                      ("Calendario 2024 – Rito Romano", D + "sussidi/rito-romano/calendario-2024-rito-romano.pdf"),
@@ -434,7 +439,7 @@ def build_donazioni():
 <section class="pay">
   <div class="card"><h3>Donazione su conto corrente</h3>
     <div class="iban">CH87 0900 0000 6955 1312 1</div>
-    <p style="margin:6px 0">Associazione Santa Messa cattolica in rito antico San Salvatore<br>Via Mercole 2<br>6877 Coldrerio</p>
+    <p style="margin:6px 0">Associazione Santa Messa cattolica in rito antico San Salvatore<br>Via Maistra 11<br>6914 Carona</p>
     {bill_html}
     <a class="btn" href="{D}donazioni/bollettino-pro-rito-antico.pdf" target="_blank" rel="noopener">Scarica il bollettino</a></div>
   {twint_html}
@@ -461,7 +466,8 @@ def build_contatti():
     <p style="font-size:20px;line-height:1.5;margin:0 0 14px"><b>{ADDRESS[0]}</b><br>{ADDRESS[1]}<br>{ADDRESS[2]}</p>
     <a class="btn" href="{MAP_LINK}" target="_blank" rel="noopener">Apri in Google Maps</a></div>
   <div class="card"><h3>Scrivici</h3>
-    {"".join(f'<p style="margin:0 0 6px"><a href="mailto:{m}">{m}</a></p>' for m in EMAILS)}
+    <p style="margin:0 0 12px">{" · ".join(EMAILS)}</p>
+    <a class="btn" href="{MAILTO_ALL}">Scrivi a entrambi gli indirizzi</a>
     <h3 style="margin-top:18px">Seguici</h3><div class="socials">{social_links()}</div>
     <p style="margin:16px 0 0"><a class="btn ghost" href="{LINKTREE}" target="_blank" rel="noopener">Tutti i nostri link</a></p></div>
 </section>
