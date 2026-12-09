@@ -154,14 +154,17 @@ def doc_list(items):
     for it in items:
         title, path = it[0], it[1]
         note = it[2] if len(it) > 2 else ""
-        if not os.path.exists(path):
+        external = path.startswith("http")
+        if not external and not os.path.exists(path):
             print("  (manca)", path)
             continue
         ext = os.path.splitext(path)[1][1:].upper()
         small = f"<small>{e(note)}</small>" if note else ""
+        href = path if external else u(path)
+        size = "338 MB" if external else size_of(path)
         lis.append(
-            f'<li><a href="{u(path)}" target="_blank" rel="noopener"><span class="ico">{ext}</span>'
-            f'<span class="name">{e(title)}{small}</span><span class="size">{size_of(path)}</span></a></li>'
+            f'<li><a href="{href}" target="_blank" rel="noopener"><span class="ico">{ext}</span>'
+            f'<span class="name">{e(title)}{small}</span><span class="size">{size}</span></a></li>'
         )
     return f'<ul class="doc-list">{"".join(lis)}</ul>' if lis else ""
 
@@ -202,7 +205,7 @@ DOCS = {
     "domenicano": [
         ("Ordo 2026 – Rito Domenicano", D + "sussidi/rito-domenicano/ordo-2026.pdf"),
         ("Ordinario – Rito Domenicano", D + "sussidi/rito-domenicano/ordinario-rito-domenicano.pdf"),
-        ("Missale Ordinis Praedicatorum (1939)", D + "sussidi/rito-domenicano/missale-domenicano.pdf"),
+        ("Missale Ordinis Praedicatorum (1939)", "https://github.com/CollegiumCaronensis/site/releases/download/documenti-grandi/messale-domenicano-1939.pdf", "File molto grande: il download può richiedere tempo"),
     ],
 }
 
