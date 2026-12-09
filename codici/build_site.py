@@ -406,8 +406,6 @@ def build_calendario():
 """
     lst = doc_list([("Calendario delle celebrazioni 2027", D + "calendari/calendario-2027.pdf", "Messe in rito antico nella Svizzera Italiana"),
                     ("Calendario delle celebrazioni 2026", cal, "Messe in rito antico nella Svizzera Italiana"),
-                    ("Ordo 2027 – Rito Romano", D + "sussidi/rito-romano/ordo-2027.pdf"),
-                    ("Ordo 2027 – Rito Domenicano", D + "sussidi/rito-domenicano/ordo-2027.pdf"),
                     ("Ordo 2026 – Rito Romano", ordo_r), ("Ordo 2026 – Rito Domenicano", ordo_o)])
     if lst:
         body += f'<section><h2>Scarica il calendario</h2><hr class="rule"><div class="card" style="padding:12px">{lst}</div></section>'
