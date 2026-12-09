@@ -224,7 +224,7 @@ LIBRI_CARTACEI = [
      [("Acquista il libro", "https://www.radiospada.org/2022/09/il-rito-domenicano-storia-e-liturgia-di-a-a-king-curatore-padre-didier-pietro-maria-baccianti-o-p/")],
      "Acquistabile online o direttamente in chiesa."),
     ("Padre Didier Pietro Maria Baccianti O.P.", "Confitemini Domino",
-     "Celebrare e servire la Santa Messa in Rito Domenicano – Edizioni Radio Spada", "",
+     "Celebrare e servire la Santa Messa in Rito Domenicano – Edizioni Radio Spada", "immagini/copertina-confitemini-domino.jpg",
      [("Acquista il libro", "https://www.edizioniradiospada.com/component/virtuemart/ecommerce/magistero/confitemini-domino-celebrare-e-servire-la-santa-messa-in-rito-domenicano-detail.html?Itemid=0")],
      "Acquistabile online o direttamente in chiesa."),
 ]
@@ -409,13 +409,8 @@ def build_calendario():
                     ("Ordo 2027 – Rito Romano", D + "sussidi/rito-romano/ordo-2027.pdf"),
                     ("Ordo 2027 – Rito Domenicano", D + "sussidi/rito-domenicano/ordo-2027.pdf"),
                     ("Ordo 2026 – Rito Romano", ordo_r), ("Ordo 2026 – Rito Domenicano", ordo_o)])
-    arch = doc_list([("Calendario celebrazioni 2024", old),
-                     ("Calendario 2024 – Rito Romano", D + "sussidi/rito-romano/calendario-2024-rito-romano.pdf"),
-                     ("Calendario 2024 – Rito Domenicano", D + "sussidi/rito-domenicano/calendario-2024-rito-domenicano.pdf")])
     if lst:
         body += f'<section><h2>Scarica il calendario</h2><hr class="rule"><div class="card" style="padding:12px">{lst}</div></section>'
-    if arch:
-        body += f'<section><h2>Archivio</h2><hr class="rule"><div class="card" style="padding:12px">{arch}</div></section>'
     write("calendario-celebrazioni.html", page("calendario-celebrazioni.html", "Calendario celebrazioni", body,
                                                 hero=dict(img="foto/celebrazione-3.jpg", title="Calendario celebrazioni"),
                                                 desc="Calendario annuale delle celebrazioni in rito antico a Carona (Lugano)."))
