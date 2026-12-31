@@ -108,17 +108,22 @@ def footer():
 def page(fname, title, body, active=None, hero=None, desc=""):
     """hero = dict(img=..., title=..., sub=..., home=bool, crumb=(label, href))"""
     h = hero or {}
+    # Le foto sono mostrate intere (nessun ritaglio), accanto al titolo o sopra di esso sui telefoni.
     if h.get("home"):
         hero_html = (
-            f'<div class="hero" style="background-image:url(\'{u(h["img"])}\');background-position:center 82%"><div class="wrap">'
-            '<div class="seal"><img src="immagini/stemma.png" alt="Stemma di Collegium Caronensis"></div>'
-            f'<div><h1>{e(h["title"])}</h1><p>{e(h["sub"])}</p></div></div></div>'
+            '<div class="hero home"><div class="wrap">'
+            '<div class="hero-text"><div class="seal"><img src="immagini/stemma.png" alt="Stemma di Collegium Caronensis"></div>'
+            f'<h1>{e(h["title"])}</h1><p>{e(h["sub"])}</p></div>'
+            f'<img class="hero-img" src="{u(h["img"])}" alt="I fedeli davanti alla chiesa di Santa Marta a Carona">'
+            '</div></div>'
         )
     else:
         crumb = f'<a class="crumb" href="{h["crumb"][1]}">← {e(h["crumb"][0])}</a>' if h.get("crumb") else ""
         hero_html = (
-            f'<div class="hero small" style="background-image:url(\'{u(h["img"])}\')"><div class="wrap">'
-            f'<div>{crumb}<h1>{e(h["title"])}</h1></div></div></div>'
+            '<div class="hero small"><div class="wrap">'
+            f'<div class="hero-text">{crumb}<h1>{e(h["title"])}</h1></div>'
+            f'<img class="hero-img" src="{u(h["img"])}" alt="">'
+            '</div></div>'
         )
     full_title = SITE if fname == "index.html" else f"{title} – {SITE}"
     return f"""<!doctype html>
@@ -302,7 +307,7 @@ def build_home():
   </div>
 </section>
 """
-    write("index.html", page("index.html", "Home", body, hero=dict(home=True, img="foto/associazione-1.jpg", title=SITE, sub=TAGLINE),
+    write("index.html", page("index.html", "Home", body, hero=dict(home=True, img="immagini/home-chiesa.jpg", title=SITE, sub=TAGLINE),
                              desc="Collegium Caronensis: associazione della Svizzera Italiana per la Santa Messa cattolica in Rito Antico, a Carona (Lugano)."))
 
 
