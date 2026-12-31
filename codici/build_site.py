@@ -105,26 +105,31 @@ def footer():
     )
 
 
+FUOCO = {
+    "immagini/home-chiesa.jpg": 70,
+    "foto/associazione-1.jpg": 76,
+    "foto/celebrazione-o-p-3.jpg": 68,
+    "foto/celebrazione-3.jpg": 62,
+    "foto/letture.jpg": 22,
+    "foto/donazioni.jpg": 50,
+    "foto/acquarello-2.jpg": 50,
+}
+
+
 def page(fname, title, body, active=None, hero=None, desc=""):
     """hero = dict(img=..., title=..., sub=..., home=bool, crumb=(label, href))"""
     h = hero or {}
-    # Le foto sono mostrate intere (nessun ritaglio), accanto al titolo o sopra di esso sui telefoni.
+    # La foto e' lo sfondo; FUOCO dice quale altezza della foto tenere in vista quando lo schermo e' largo.
+    bg = f'style="background-image:url(\'{u(h["img"])}\');background-position:center {FUOCO.get(h["img"], 50)}%"'
     if h.get("home"):
         hero_html = (
-            '<div class="hero home"><div class="wrap">'
-            '<div class="hero-text"><div class="seal"><img src="immagini/stemma.png" alt="Stemma di Collegium Caronensis"></div>'
-            f'<h1>{e(h["title"])}</h1><p>{e(h["sub"])}</p></div>'
-            f'<img class="hero-img" src="{u(h["img"])}" alt="I fedeli davanti alla chiesa di Santa Marta a Carona">'
-            '</div></div>'
+            f'<div class="hero home" {bg}><div class="wrap">'
+            '<div class="seal"><img src="immagini/stemma.png" alt="Stemma di Collegium Caronensis"></div>'
+            f'<div><h1>{e(h["title"])}</h1><p>{e(h["sub"])}</p></div></div></div>'
         )
     else:
         crumb = f'<a class="crumb" href="{h["crumb"][1]}">← {e(h["crumb"][0])}</a>' if h.get("crumb") else ""
-        hero_html = (
-            '<div class="hero small"><div class="wrap">'
-            f'<div class="hero-text">{crumb}<h1>{e(h["title"])}</h1></div>'
-            f'<img class="hero-img" src="{u(h["img"])}" alt="">'
-            '</div></div>'
-        )
+        hero_html = f'<div class="hero small" {bg}><div class="wrap"><div>{crumb}<h1>{e(h["title"])}</h1></div></div></div>'
     full_title = SITE if fname == "index.html" else f"{title} – {SITE}"
     return f"""<!doctype html>
 <html lang="it"><head><meta charset="utf-8">
