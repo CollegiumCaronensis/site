@@ -7,6 +7,7 @@ Gli elenchi dei documenti si aggiornano da soli: basta mettere il PDF nel posto 
 (cartella documenti/) e rilanciare lo script. Un documento il cui file non esiste viene semplicemente saltato.
 La galleria si aggiorna in base ai file in foto/ (le versioni piccole terminano con -mini.jpg).
 """
+import hashlib
 import html
 import os
 from urllib.parse import quote
@@ -115,6 +116,12 @@ FUOCO = {
 }
 
 
+def versione(path):
+    """Cambia quando cambia il file: il browser non puo' usare una copia vecchia."""
+    with open(path, "rb") as f:
+        return f"{path}?v={hashlib.md5(f.read()).hexdigest()[:8]}"
+
+
 def page(fname, title, body, active=None, hero=None, desc=""):
     """hero = dict(img=..., title=..., sub=..., home=bool, crumb=(label, href))"""
     h = hero or {}
@@ -138,7 +145,7 @@ def page(fname, title, body, active=None, hero=None, desc=""):
 <link rel="icon" type="image/png" href="immagini/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="codici/style.css">
+<link rel="stylesheet" href="{versione('codici/style.css')}">
 </head><body>
 {nav(active or fname)}
 {hero_html}
@@ -146,7 +153,7 @@ def page(fname, title, body, active=None, hero=None, desc=""):
 {body}
 </div></main>
 {footer()}
-<script src="codici/site.js"></script>
+<script src="{versione('codici/site.js')}"></script>
 </body></html>
 """
 
