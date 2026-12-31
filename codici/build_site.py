@@ -106,8 +106,7 @@ def footer():
 
 
 FUOCO = {
-    "immagini/home-chiesa.jpg": 70,
-    "foto/associazione-1.jpg": 76,
+    "immagini/home-chiesa.jpg": 78,
     "foto/celebrazione-o-p-3.jpg": 68,
     "foto/celebrazione-3.jpg": 62,
     "foto/letture.jpg": 22,
@@ -334,7 +333,7 @@ def build_associazione():
   <div class="card" style="text-align:center"><img src="immagini/san-salvatore.jpg" alt="Logo dell'Associazione Santa Messa Cattolica in Rito Antico San Salvatore" style="width:170px;margin:0 auto 10px;border-radius:50%"><p style="margin:0;color:var(--muted);font-size:14.5px">Associazione pubblica di fedeli<br>Santa Messa Cattolica in Rito Antico San Salvatore</p></div>
 </section>
 """
-    write("associazione.html", page("associazione.html", "Associazione", body, hero=dict(img="foto/associazione-1.jpg", title="Associazione"),
+    write("associazione.html", page("associazione.html", "Associazione", body, hero=dict(img="immagini/home-chiesa.jpg", title="Associazione"),
                                      desc="Chi siamo: l'associazione Collegium Caronensis e l'Associazione Santa Messa Cattolica in Rito Antico San Salvatore."))
 
 
